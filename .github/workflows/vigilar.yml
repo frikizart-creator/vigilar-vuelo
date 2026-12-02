@@ -1,0 +1,46 @@
+name: Vigilar vuelo
+
+# Cada ejecución revisa cada 10 minutos durante ~5h40m.
+# El cron de cada hora deja siempre una ejecución en espera, así cuando
+# termina una arranca la siguiente sin huecos (la "concurrency" evita que se pisen).
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: vigilar-vuelo
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Vigilar precios
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DURACION_MINUTOS: "340"
+        run: python vigilar.py
+
+      - name: Guardar historial de precios
+        if: always()
+        run: |
+          git config user.name "vigilante"
+          git config user.email "vigilante@users.noreply.github.com"
+          git add estado.json || true
+          git diff --cached --quiet || (git commit -m "Actualizar precios" && git push)
