@@ -1,0 +1,14 @@
+{
+  "vigilar_hasta": "2026-12-17",
+  "intervalo_minutos": 10,
+  "busquedas": [
+    {
+      "nombre": "EZE-FLN 10/01 al 24/01",
+      "url": "https://www.turismocity.com.ar/vuelos/resultados-a-florianopolis-FLN?cabinClass=Economy&currency=USD&s=EZE-FLN.10-01-2027.FLN-EZE.24-01-2027"
+    },
+    {
+      "nombre": "EZE-FLN 08/01 al 24/01",
+      "url": "https://www.turismocity.com.ar/vuelos/resultados-a-florianopolis-FLN?cabinClass=Economy&currency=USD&s=EZE-FLN.08-01-2027.FLN-EZE.24-01-2027"
+    }
+  ]
+}
