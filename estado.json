@@ -13,14 +13,14 @@
   },
   "EZE-FLN 10/01 al 24/01 (6 pax)": {
     "fallos": 0,
-    "ultimo": 2396,
-    "minimo": 2387,
-    "revisado": "2026-12-04T20:14-03:00"
+    "ultimo": 2526,
+    "minimo": 2384,
+    "revisado": "2026-12-05T01:45-03:00"
   },
   "EZE-FLN 08/01 al 24/01 (6 pax)": {
     "fallos": 0,
-    "ultimo": 2539,
+    "ultimo": 2526,
     "minimo": 2387,
-    "revisado": "2026-12-04T20:14-03:00"
+    "revisado": "2026-12-05T01:45-03:00"
   }
 }
